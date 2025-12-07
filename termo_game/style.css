@@ -1,0 +1,313 @@
+/* --- Reset e Fontes --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    color: #f8f8f8;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #1a1a1a;
+    background-image: url('./img/background.png'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: rgba(18, 18, 18, 0.95); /* Fundo um pouco mais opaco */
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    width: 95%;
+    max-width: 600px; /* Mais largo para o grid */
+    text-align: center;
+}
+
+/* --- Header --- */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #333;
+}
+
+.header-link {
+    text-decoration: none;
+    color: #4CAF50;
+    font-size: 18px;
+    transition: color 0.2s;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+.header-link:hover {
+    color: #FF5722;
+}
+
+.header-placeholder {
+    width: 50px; /* Para equilibrar o header-link */
+}
+
+#titulo {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 32px;
+    color: #FFEB3B; /* Amarelo (Cor de destaque do Termo) */
+    text-shadow: 0 0 10px rgba(255, 235, 59, 0.7);
+    margin: 0 10px;
+    flex-grow: 1;
+}
+
+/* --- Área do Jogo e Grade --- */
+.game-area {
+    padding: 10px 0;
+}
+
+#instrucao {
+    font-size: 16px;
+    color: #bbb;
+    margin-bottom: 20px;
+}
+
+.message-box {
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    background: #222;
+    color: #00BCD4;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    gap: 8px;
+    max-width: 300px; /* Limita a largura do grid central */
+    margin: 0 auto;
+}
+
+/* Estilo da Linha (row) */
+.letter-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+/* Estilo do Bloco (tile) */
+.letter-tile {
+    width: 100%;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: bold;
+    border: 2px solid #333; /* Borda padrão escura */
+    background: #1e1e1e;
+    transition: transform 0.3s, background-color 0.3s, border-color 0.3s;
+}
+
+/* Estilos de Estado do Bloco */
+.letter-tile.current {
+    border-color: #FF5722; /* Laranja (Neon) */
+}
+
+/* Letra no lugar certo (VERDE - Destaque Principal) */
+.letter-tile.correct {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+    color: #1a1a1a;
+    transform: scale(1.05);
+}
+
+/* Letra na palavra, mas no lugar errado (AMARELO) */
+.letter-tile.present {
+    background-color: #FFEB3B;
+    border-color: #FFEB3B;
+    color: #1a1a1a;
+}
+
+/* Letra que não está na palavra (CINZA ESCURO) */
+.letter-tile.absent {
+    background-color: #333;
+    border-color: #333;
+    color: #999;
+}
+
+/* --- Teclado Virtual --- */
+.keyboard-container {
+    margin-top: 30px;
+}
+
+.keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.key {
+    background: #555;
+    color: #f8f8f8;
+    border: none;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.1s, transform 0.1s;
+    min-width: 30px;
+    height: 45px;
+}
+
+.key:hover:not(.disabled) {
+    background: #777;
+    transform: scale(1.05);
+}
+
+.key.disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.key.enter, .key.delete {
+    flex-grow: 1;
+    min-width: 50px;
+    background: #00BCD4; /* Ciano/Azul */
+    color: #1a1a1a;
+}
+
+.key.delete {
+    font-size: 18px;
+}
+
+.key.enter:hover, .key.delete:hover {
+    background: #0097A7;
+}
+
+/* Estilos de Estado do Teclado */
+.key.correct-key {
+    background: #4CAF50;
+    color: #1a1a1a;
+}
+.key.present-key {
+    background: #FFEB3B;
+    color: #1a1a1a;
+}
+.key.absent-key {
+    background: #333;
+    color: #999;
+}
+
+.spacer {
+    width: 6px;
+}
+.half-spacer {
+    width: 15px;
+}
+
+/* --- Overlay de Resultado (Tela Final) --- */
+.resultado-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.resultado-box {
+    background: #1e1e1e;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgba(255, 235, 59, 0.5); /* Sombra Amarela */
+    max-width: 350px;
+}
+
+.resultado-imagem {
+    width: 100px;
+    margin-bottom: 15px;
+}
+
+#resultado-titulo {
+    font-family: 'Chakra Petch', sans-serif;
+    color: #4CAF50; /* Verde */
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+#resultado-mensagem {
+    color: #bbb;
+    margin-bottom: 25px;
+}
+
+.container__botao {
+    padding: 12px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #FF5722; /* Laranja */
+    transition: background-color 0.2s;
+    color: #1a1a1a;
+}
+
+.container__botao:hover {
+    background-color: #FF9800;
+}
+
+.link-menu {
+    display: block;
+    margin-top: 15px;
+    color: #00BCD4;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.2s;
+}
+
+.link-menu:hover {
+    color: #fff;
+}
+
+/* --- Media Queries (Responsividade) --- */
+@media (max-width: 450px) {
+    .container {
+        padding: 20px;
+    }
+    .letter-tile {
+        height: 45px;
+        font-size: 24px;
+    }
+    .key {
+        padding: 8px 5px;
+        min-width: 25px;
+        height: 40px;
+        font-size: 12px;
+    }
+    .key.enter, .key.delete {
+        min-width: 40px;
+    }
+}
+/* --- ESTILO PARA O BLOCO ATIVO (Zoom + Brilho Amarelo) --- */
+.letter-tile.current-active {
+    border-color: #FFEB3B !important; 
+    box-shadow: 0 0 12px rgba(255, 235, 59, 0.8);
+    transform: scale(1.05); /* ESTA É A LINHA DO ZOOM */
+    z-index: 10; 
+}

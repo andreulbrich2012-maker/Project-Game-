@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="icon" type="image/png" href="../main_site/img/logo_arcade.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+
+    <title>Arcade Dev - Cyber Shells</title>
+</head>
+<body>
+
+    <div class="container">
+        <header class="game-header">
+            <a href="../main_site/index.html" class="header-link back-link">← Menu</a>
+            <h1 id="titulo">🔮 Cyber Shells</h1>
+            <div class="header-placeholder"></div>
+        </header>
+
+        <main class="game-area">
+            
+            <div class="info-panel">
+                <p>Nível: <span id="level-display" class="highlight">1</span></p>
+                <p>Score: <span id="score-display">0</span></p>
+            </div>
+
+            <p id="message" class="message">Prepare-se para o desafio...</p>
+            
+            <div class="shell-arena">
+                <div id="ball" class="ball"></div>
+
+                <div id="shell-0" class="shell" data-id="0" onclick="handleShellClick(0)">
+                    <div class="shell-body"></div>
+                    <div class="shell-base"></div>
+                </div>
+
+                <div id="shell-1" class="shell" data-id="1" onclick="handleShellClick(1)">
+                    <div class="shell-body"></div>
+                    <div class="shell-base"></div>
+                </div>
+
+                <div id="shell-2" class="shell" data-id="2" onclick="handleShellClick(2)">
+                    <div class="shell-body"></div>
+                    <div class="shell-base"></div>
+                </div>
+            </div>
+            
+            <button id="action-button" class="container__botao" onclick="startGame()">INICIAR</button>
+            
+        </main>
+    </div>
+
+    <div class="resultado-overlay" id="resultado-overlay" style="display: none;">
+        <div class="resultado-box">
+            <h2 id="resultado-titulo">GAME OVER</h2>
+            <p id="resultado-mensagem"></p>
+            <button onclick="resetGame()" class="container__botao">Tentar Novamente</button>
+            <a href="../main_site/index.html" class="link-menu">Voltar ao Menu</a>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script> 
+</body>
+</html>

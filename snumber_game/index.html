@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../main_site/img/logo_arcade.png">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <title>SNumber - Adivinhe o Número</title>
+</head>
+<body>
+
+    <div class="container">
+        <header class="game-header">
+            <a href="/main_site/index.html" class="header-link back-link">← Menu</a>
+            <h1 id="titulo">🕵️ SNumber - Adivinhe!</h1>
+            <button id="toggleTime" class="header-link time-toggle-button" onclick="toggleModoTempo()">Modo Tempo: OFF</button>
+        </header>
+        
+        <div class="game-area">
+            <div id="timeDisplay" class="time-display hidden">Tempo: <span id="timeValue">30</span>s</div>
+
+            <p id="instrucao">Digite um número entre 1 e 100.</p>
+            
+            <div class="input-area">
+                <input type="number" id="chuteInput" min="1" max="100" placeholder="Seu palpite aqui" class="input-campo">
+                <button onclick="verificarChute()" id="botaoChute" class="container__botao">Chutar</button>
+            </div>
+
+            <p id="dica" class="message-box dica">Faça seu primeiro palpite.</p>
+            <p id="tentativas" class="message-box tentativas">Tentativas: 0</p>
+        </div>
+
+        <img src="./img/robot.png" alt="Robô de Dicas" class="container__imagem-decorativa" />
+        
+        <div class="resultado-overlay" id="resultado-overlay">
+            <div class="resultado-box">
+                <img id="resultado-img" src="" alt="Resultado" class="resultado-imagem">
+                <h2 id="resultado-titulo"></h2>
+                <p id="resultado-mensagem"></p>
+                <button onclick="reiniciarJogo()" class="container__botao">Jogar Novamente</button>
+                <a href="/main_site/index.html" class="link-menu">Voltar ao Menu</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

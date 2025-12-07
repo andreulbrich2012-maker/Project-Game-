@@ -1,0 +1,231 @@
+/* --- 1. CONFIGURAÇÕES GLOBAIS / RESET --- */
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #00001A; /* Deep Black/Blue */
+    color: #E8EAF6; 
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px 10px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    padding: 25px;
+    background: #0A0033; /* Darker Blue */
+    border-radius: 15px; 
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4); 
+}
+
+/* --- 2. CABEÇALHO E INFORMAÇÕES --- */
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header-link {
+    color: #00FFEE; 
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.header-placeholder {
+    width: 50px; 
+}
+
+#titulo {
+    font-family: 'Chakra Petch', sans-serif;
+    color: #00FFEE; 
+    text-shadow: 0 0 5px #00FFEE, 0 0 15px #00FFEE; 
+    font-size: 36px; 
+    text-align: center;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 0;
+    margin-bottom: 25px;
+    border-top: 1px dashed #004D99;
+    border-bottom: 1px dashed #004D99;
+    font-weight: bold;
+    font-size: 18px;
+    font-family: 'Monoton', cursive;
+}
+
+.flash-text {
+    color: #00FFEE;
+    text-shadow: 0 0 5px #00FFEE;
+}
+
+.countdown-timer {
+    color: #FF5722; 
+    text-shadow: 0 0 5px #FF5722;
+}
+
+.danger-timer {
+    color: #FF00FF; 
+    text-shadow: 0 0 5px #FF00FF, 0 0 10px #FF00FF;
+}
+
+
+/* --- 3. TABULEIRO E CARTAS (CARTÕESZINHOS) --- */
+
+.board-container {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 10px; 
+    aspect-ratio: 1 / 1; 
+    perspective: 1000px; 
+}
+
+.memory-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d; /* CRÍTICO para o flip funcionar corretamente */
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+    cursor: pointer;
+    border-radius: 8px; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6); 
+}
+
+/* Efeito de Hover nas Cartas */
+.memory-card:hover:not(.flip):not(.matched) {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px 5px #00FFEE; 
+    z-index: 10;
+}
+
+/* Animação e faces */
+.memory-card.flip {
+    transform: rotateY(180deg);
+}
+
+.front-face, .back-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* CRÍTICO: Esconde o lado oposto da rotação */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    font-size: 40px; 
+    font-family: 'Chakra Petch', sans-serif;
+    user-select: none;
+    border: 1px solid #004D99;
+}
+
+/* Face da frente: contém o ícone, deve estar inicialmente virada (180deg) */
+.front-face {
+    background: #00001A;
+    color: #00FFEE; 
+    transform: rotateY(180deg); 
+    text-shadow: 0 0 5px #00FFEE;
+}
+
+/* Face de trás: capa do cartão, na posição inicial (0deg) */
+.back-face {
+    background: #0A0033; 
+    color: #E8EAF6;
+    box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.3); 
+}
+
+.memory-card.matched {
+    cursor: default;
+    opacity: 0.3; 
+    box-shadow: 0 0 10px #00FFEE;
+}
+
+/* --- 4. OVERLAYS (INÍCIO E RESULTADO) --- */
+
+.resultado-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95); 
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    text-align: center;
+}
+
+#resultado-overlay {
+    display: none; 
+}
+
+.resultado-box {
+    background: #0A0033;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgba(0, 255, 255, 0.7); 
+    max-width: 90%;
+    border: 2px solid #00FFEE;
+}
+
+#resultado-titulo, #start-titulo {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 40px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 5px #00FFEE, 0 0 10px #00FFEE;
+    color: #00FFEE;
+}
+
+.container__botao {
+    background-color: #00FFEE;
+    color: #0A0033;
+    border: none;
+    padding: 12px 25px; 
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+    margin-top: 20px;
+    font-size: 18px;
+    font-family: 'Monoton', cursive;
+}
+
+.container__botao:hover {
+    background-color: #E8EAF6; 
+    color: #0A0033;
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px #00FFEE;
+}
+
+.link-menu {
+    display: block;
+    margin-top: 15px;
+    color: #00FFEE;
+    text-shadow: 0 0 3px #00FFEE;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    #titulo {
+        font-size: 28px;
+    }
+    .front-face, .back-face {
+        font-size: 32px;
+    }
+}

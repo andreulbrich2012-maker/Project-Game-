@@ -1,0 +1,214 @@
+/* --- 1. CONFIGURAÇÕES GLOBAIS / RESET --- */
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #000000; 
+    color: #E8EAF6; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px 10px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px; 
+    padding: 25px;
+    background: #050024; 
+    border-radius: 15px; 
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.4); 
+    text-align: center;
+}
+
+/* --- 2. CABEÇALHO E ÁREA GERAL --- */
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header-link {
+    color: #00FFEE; 
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.header-placeholder {
+    width: 50px; 
+}
+
+#titulo {
+    font-family: 'Chakra Petch', sans-serif;
+    color: #00FFEE; 
+    text-shadow: 0 0 3px #00FFEE, 0 0 10px #00FFEE; 
+    font-size: 36px; 
+}
+
+/* --- 3. JOGO DO SIMON (BOTÕES) --- */
+
+.simon-game {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    margin: 30px auto;
+    aspect-ratio: 1 / 1; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    /* CORREÇÃO: Faz o container ser um círculo e corta as bordas */
+    border-radius: 50%; 
+    overflow: hidden; 
+    border: 10px solid #000000; /* Borda externa preta (opcional) */
+    
+    box-shadow: 0 0 20px 5px rgba(0, 255, 255, 0.6); 
+}
+
+.button-row {
+    display: flex;
+    width: 100%;
+    height: 50%; 
+}
+
+.simon-button {
+    width: 50%;
+    height: 100%;
+    border: 5px solid #000000; /* Borda preta para separar as cores */
+    cursor: pointer;
+    transition: background-color 0.1s, box-shadow 0.1s;
+    /* REMOVIDO: Regras específicas de border-radius */
+}
+
+/* Cores Padrão e Flash... */
+#green { background-color: #00A651; }
+#red { background-color: #D62828; }
+#yellow { background-color: #F77F00; } 
+#blue { background-color: #0077B6; }  
+#green.lit { background-color: #00FF80; box-shadow: 0 0 30px 5px #00FF80; }
+#red.lit { background-color: #FF0000; box-shadow: 0 0 30px 5px #FF0000; }
+#yellow.lit { background-color: #FFFF00; box-shadow: 0 0 30px 5px #FFFF00; }
+#blue.lit { background-color: #00FFFF; box-shadow: 0 0 30px 5px #00FFFF; }
+
+/* Painel Central */
+.center-panel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40%; 
+    height: 40%;
+    background: #000000;
+    border-radius: 50%;
+    border: 8px solid #050024;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    font-family: 'Chakra Petch', sans-serif;
+}
+
+.round-display {
+    font-size: 48px;
+    font-weight: bold;
+    color: #00FFEE;
+    text-shadow: 0 0 5px #00FFEE;
+    margin: 5px 0;
+}
+
+.message-display {
+    font-size: 12px;
+    height: 18px; 
+    color: #E8EAF6;
+}
+
+/* Botão de Start */
+#start-button {
+    font-size: 16px;
+    padding: 8px 15px;
+    margin: 10px 0;
+}
+
+/* --- 4. ESTILOS DE OVERLAY (REAPROVEITAMENTO) --- */
+
+.resultado-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95); 
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    text-align: center;
+}
+
+.resultado-box {
+    background: #050024;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.7); 
+    max-width: 90%;
+    border: 2px solid #00FFEE;
+}
+
+#resultado-titulo {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 40px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 5px #FF0000, 0 0 10px #FF0000; 
+    color: #FF0000;
+}
+
+.container__botao {
+    background-color: #00FFEE;
+    color: #050024;
+    border: none;
+    padding: 12px 25px; 
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+    margin-top: 20px;
+    font-size: 18px;
+    font-family: 'Chakra Petch', sans-serif;
+}
+
+.container__botao:hover {
+    background-color: #E8EAF6; 
+    color: #050024;
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px #00FFEE;
+}
+
+.link-menu {
+    display: block;
+    margin-top: 15px;
+    color: #00FFEE;
+    text-shadow: 0 0 3px #00FFEE;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    .round-display {
+        font-size: 36px;
+    }
+    .center-panel {
+        width: 50%;
+        height: 50%;
+    }
+}

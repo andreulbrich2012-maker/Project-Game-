@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo 9: Quiz de Emojis (Dificuldade)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="../main_site/index.html" id="back-to-main">Voltar ao Menu Principal</a>
+
+    <div class="quiz-container">
+        <h1>Adivinhe o Filme/Série 🎬🍿</h1>
+
+        <div class="status-bar">
+            <p>Questão: <span id="question-number">0</span> / 50</p>
+            <p>Pontos: <span id="score-display">0</span></p>
+            <p>Vidas: <span id="lives-display">--</span></p>
+        </div>
+        
+        <div class="question-box">
+            <p id="question-text">Selecione um nível de dificuldade para começar!</p>
+        </div>
+        
+        <div class="answers-container" id="answers-container">
+            </div>
+        
+        <div id="difficulty-selection">
+            <button id="hardcore-button" onclick="selectDifficulty('hardcore')">Nível HARDCORE (1 Vida)</button>
+            <button id="medium-button" onclick="selectDifficulty('medium')">Nível MÉDIO (3 Vidas)</button>
+            <button id="easy-button" onclick="selectDifficulty('easy')">Nível FÁCIL (Vidas Infinitas)</button>
+        </div>
+
+        <button id="next-button" class="hidden">PRÓXIMO</button>
+
+        <div id="result-overlay" class="hidden">
+            <div class="result-content">
+                <h2 id="result-title"></h2>
+                <p id="result-message"></p>
+                <button id="restart-button">JOGAR NOVAMENTE</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

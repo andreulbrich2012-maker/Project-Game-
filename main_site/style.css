@@ -1,0 +1,162 @@
+/* --- Reset e Fontes --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    color: #f8f8f8; /* Cor principal do texto: branco suave */
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    /* NOVO: Gradiente radial sutil para profundidade */
+    background: radial-gradient(circle at center, #1f1f1f 0%, #121212 100%);
+    min-height: 100vh;
+}
+
+/* --- Container Principal --- */
+.main-container {
+    width: 95%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0 40px;
+    text-align: center;
+}
+
+/* --- Header --- */
+.main-header {
+    padding: 40px 0;
+    /* Linha divisória mais sutil */
+    border-bottom: 1px solid #333; 
+    margin-bottom: 40px;
+}
+
+/* ESTILO: Logo maior e circular */
+.header-logo {
+    width: 120px; 
+    height: 120px; 
+    border-radius: 50%;
+    object-fit: cover; 
+    border: 5px solid #FF5722;
+    margin-bottom: 10px;
+    transition: transform 0.3s;
+}
+
+.header-logo:hover {
+    transform: scale(1.05) rotate(5deg);
+}
+
+#titulo {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 56px;
+    color: #FF5722; /* Laranja de destaque */
+    text-shadow: 0 0 18px rgba(255, 87, 34, 0.7); /* Brilho mais forte */
+    margin: 0;
+}
+
+.main-header p {
+    color: #bbb;
+    font-size: 18px;
+    margin-top: 5px;
+    font-style: italic; /* Adiciona um toque de estilo */
+}
+
+.game-list h2 {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 36px; /* Aumenta o tamanho para mais impacto */
+    color: #4CAF50; /* Verde de destaque para o título da lista */
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+/* --- Grid dos Cards --- */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 30px;
+}
+
+.game-card {
+    background: #1e1e1e;
+    padding: 25px 20px; /* Mais padding vertical */
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 270px; /* Aumenta a altura mínima */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6); /* Sombra base para profundidade */
+}
+
+/* Efeito Hover/Interativo */
+.game-card:hover {
+    transform: translateY(-8px);
+    /* Laranja neon brilhante no hover */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 25px #FF5722; 
+    border-color: #FF5722; /* Realça a borda no hover */
+}
+
+/* NOVO: Estilo para o número do jogo (1., 2., 3., etc) */
+.game-card .game-number {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 1.5em;
+    color: #4CAF50; /* Usa o verde como subtom de destaque */
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* NOVO: Estilo para as imagens dos ícones dos jogos */
+.game-card img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 15px;
+    /* Consistência: Borda Laranja para o tema principal */
+    border: 3px solid #FF5722; 
+    border-radius: 8px;
+    padding: 5px;
+    box-shadow: 0 0 8px rgba(255, 87, 34, 0.4); /* Sombra no ícone */
+}
+
+.game-card h3 {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 24px;
+    color: #FFFFFF;
+    margin-bottom: 15px; /* Mais espaço antes da descrição */
+}
+
+.game-card p {
+    font-size: 15px;
+    color: #999;
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* --- Footer --- */
+footer {
+    margin-top: 50px;
+    padding: 20px 0;
+    border-top: 1px solid #333;
+    font-size: 14px;
+    color: #666;
+}
+
+/* --- Media Queries para Responsividade --- */
+
+/* Telas de tablet */
+@media (max-width: 900px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Telas de celular */
+@media (max-width: 600px) {
+    .main-header h1 {
+        font-size: 40px;
+    }
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+}

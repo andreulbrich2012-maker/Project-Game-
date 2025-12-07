@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo 8: Inteligente ou Desinteligente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="../main_site/index.html" id="back-to-main">← Voltar para a Página Principal</a>
+
+    <div class="quiz-container">
+        <h1>Inteligente ou Desinteligente</h1>
+
+        <div class="status-bar">
+            <p>Questão: <span id="question-number">0</span> / 50</p>
+            <p>Vidas: <span id="lives-display">3</span></p>
+        </div>
+        
+        <div class="question-box">
+            <p id="question-text">Pressione INICIAR TESTE para começar o desafio!</p>
+        </div>
+        
+        <div class="answers-container" id="answers-container">
+            </div>
+        
+        <button id="start-button">INICIAR TESTE</button>
+
+        <div id="result-overlay" class="hidden">
+            <div class="result-content">
+                <h2 id="result-title"></h2>
+                <p id="result-message"></p>
+                <button id="restart-button">TENTAR NOVAMENTE</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

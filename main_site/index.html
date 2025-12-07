@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="./img/logo_arcade.png">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <title>Arcade DEV - 8 Jogos Simples</title>
+</head>
+<body>
+    <div class="main-container">
+        <header class="main-header">
+            <img src="./img/logo_arcade.png" alt="Logo Arcade" class="header-logo">
+            <h1>🕹️ Arcade 🕹️</h1>
+            <p>Uma coleção de 8 mini-games feitos especialmente para você!</p>
+        </header>
+
+        <section class="game-list">
+            <h2>🎮 Escolha seu Jogo</h2>
+            <div class="cards-grid">
+                
+                <a href="../snumber_game/index.html" class="game-card active" data-game-id="snumber">
+                    <img src="./img/numbers_icon.png" alt="Ícone de números">
+                    <h3>1. SNumber</h3>
+                    <p>Adivinhe o número secreto (1-100).</p>
+                </a>
+                
+                <a href="../termo_game/index.html" class="game-card active" data-game-id="termo">
+                    <img src="./img/wordle_icon.png" alt="Ícone de letras">
+                    <h3>2. Termo Simplificado</h3>
+                    <p>Descubra a palavra de 5 letras em 6 tentativas.</p>
+                </a>
+                
+                <a href="../jogo_memoria_classico/index.html" class="game-card active" data-game-id="memory-classic">
+                    <img src="./img/memory_icon.png" alt="Ícone de cérebro">
+                    <h3>3. Jogo da Memória (Clássico)</h3>
+                    <p>Encontre os pares sem limite de tempo.</p>
+                </a>
+
+                <a href="../jogo_memoria_tempo/index.html" class="game-card active" data-game-id="memory-timed">
+                    <img src="./img/memory_icon.png" alt="Ícone de cérebro">
+                    <h3>4. Jogo da Memória (Com Tempo)</h3>
+                    <p>Encontre os pares antes que o tempo acabe!</p>
+                </a>
+                
+                <a href="../simon_says_game/index.html" class="game-card active" data-game-id="simon">
+                    <img src="./img/simon_icon.png" alt="Ícone de botões coloridos">
+                    <h3>5. Simon Says</h3>
+                    <p>Repita a sequência crescente de cores e sons.</p>
+                </a>
+                
+                <a href="../pou_cup_game/index.html" class="game-card active" data-game-id="pou">
+                    <img src="./img/pou_icon.png" alt="Ícone de copo">
+                    <h3>6. Mini-game do Pou</h3>
+                    <p>Adivinhe em qual copo a bolinha está escondida.</p>
+                </a>
+                
+                <a href="../genio_quiz_game/index.html" class="game-card active" data-game-id="quiz-genio">
+                    <img src="./img/quiz_icon.png" alt="Ícone de interrogação">
+                    <h3>7. Quiz Estilo Gênio</h3>
+                    <p>Teste seus conhecimentos e pegadinhas.</p>
+                </a>
+                
+                <a href="../emoji_quiz_game/index.html" class="game-card active" data-game-id="quiz-emoji">
+                    <img src="./img/emoji_icon.png" alt="Ícone de emojis">
+                    <h3>8. Quiz de Emojis</h3>
+                    <p>Descubra o nome do filme ou série.</p>
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 Arcade. Projeto de Desenvolvimento Web.</p>
+        </footer>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css"> 
+    
+    <link rel="icon" type="image/png" href="../main_site/img/logo_arcade.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+
+    <title>Arcade Dev - Jogo da Memória</title>
+</head>
+<body>
+
+    <div class="container">
+        <header class="game-header">
+            <a href="../main_site/index.html" class="header-link back-link">← Menu</a>
+            <h1 id="titulo">🧠 Jogo da Memória</h1>
+            <div class="header-placeholder"></div>
+        </header>
+
+        <div class="game-info">
+            <p>Pares encontrados: <span id="placar-pares">0</span></p>
+            <p>Tentativas: <span id="placar-tentativas">0</span></p>
+            <p>Tempo: <span id="placar-tempo">00:00</span></p>
+        </div>
+
+        <div class="board-container" id="game-board">
+            </div>
+        
+        <div class="resultado-overlay start-overlay" id="start-overlay">
+            <div class="resultado-box">
+                <img id="start-img" src="./img/memory_start.png" alt="Início do Jogo" class="resultado-imagem">
+                <h2 id="start-titulo">BEM-VINDO!</h2>
+                
+                <p id="start-mensagem">
+                    O objetivo é encontrar todos os pares de ícones. <br><br>
+                    **Atenção:** Ao iniciar, você terá uma contagem regressiva de **10 segundos**
+                    para **visualizar a posição de todas as cartas**. Após o fim do tempo, o jogo interativo começa.
+                </p>
+                
+                <button onclick="iniciarJogo()" class="container__botao start-button">Começar Jogo</button>
+                <a href="../main_site/index.html" class="link-menu">Voltar ao Menu</a>
+            </div>
+        </div>
+
+        <div class="resultado-overlay" id="resultado-overlay">
+            <div class="resultado-box">
+                <img id="resultado-img" src="./img/memory_victory.png" alt="Resultado" class="resultado-imagem">
+                <h2 id="resultado-titulo">VITÓRIA!</h2>
+                <p id="resultado-mensagem"></p>
+                <button onclick="reiniciarJogo()" class="container__botao">Jogar Novamente</button>
+                <a href="../main_site/index.html" class="link-menu">Voltar ao Menu</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script> 
+</body>
+</html>

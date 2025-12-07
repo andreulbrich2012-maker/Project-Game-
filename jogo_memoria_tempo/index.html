@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css"> 
+    
+    <link rel="icon" type="image/png" href="../main_site/img/logo_arcade.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Inter:wght@400;700&family=Monoton&display=swap" rel="stylesheet">
+
+    <title>Arcade Dev - Jogo da Memória Flash</title>
+</head>
+<body>
+
+    <div class="container">
+        <header class="game-header">
+            <a href="../main_site/index.html" class="header-link back-link">← Menu</a>
+            <h1 id="titulo">🧠 Memory Grid</h1>
+            <div class="header-placeholder"></div>
+        </header>
+
+        <div class="game-info">
+            <p>Pares: <span id="placar-pares">0</span> / 8</p>
+            <p>Tentativas: <span id="placar-tentativas">0</span></p>
+            <p>Tempo Restante: <span id="placar-tempo" class="flash-text">01:00</span></p>
+        </div>
+
+        <div class="board-container" id="game-board">
+            </div>
+        
+        <div class="resultado-overlay start-overlay" id="start-overlay">
+            <div class="resultado-box">
+                <h2 id="start-titulo">READY? INICIAR JOGO</h2>
+                
+                <p id="start-mensagem">
+                    Você tem **60 segundos** para encontrar todos os 8 pares.<br><br>
+                    **Pré-Visualização:** Ao começar, você terá **5 segundos** (contagem regressiva) para memorizar o layout das cartas antes que o timer principal de 60s inicie.
+                </p>
+                
+                <button onclick="iniciarJogo()" class="container__botao start-button">Iniciar Jogo</button>
+                <a href="../main_site/index.html" class="link-menu">Voltar ao Menu</a>
+            </div>
+        </div>
+
+        <div class="resultado-overlay" id="resultado-overlay">
+            <div class="resultado-box">
+                <h2 id="resultado-titulo" class="flash-text">RESULTADO DA PARTIDA</h2>
+                <p id="resultado-mensagem"></p>
+                <button onclick="reiniciarJogo()" class="container__botao">Jogar Novamente</button>
+                <a href="../main_site/index.html" class="link-menu">Voltar ao Menu</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script> 
+</body>
+</html>
